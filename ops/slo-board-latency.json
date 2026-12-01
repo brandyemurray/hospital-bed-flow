@@ -1,0 +1,13 @@
+{
+  "displayName": "Bed board updated within 5 s (99%, 28 days)",
+  "goal": 0.99,
+  "rollingPeriod": "2419200s",
+  "serviceLevelIndicator": {
+    "requestBased": {
+      "distributionCut": {
+        "distributionFilter": "metric.type=\"workload.googleapis.com/board_latency_seconds\" resource.type=\"cloud_run_revision\"",
+        "range": { "min": 0, "max": 5 }
+      }
+    }
+  }
+}

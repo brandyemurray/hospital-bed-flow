@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/brandyemurray/hospital-bed-flow/schemas/adt-event.schema.json",
+  "title": "Canonical bed event (v1)",
+  "description": "One admit, transfer, discharge, cancellation or bed-status change, normalized at the edge from each hospital's HL7 v2 ADT feed or EVS system. Carried as the data of a CloudEvents envelope. Contains no direct patient identifiers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "event_id", "event_type", "hospital_id", "source_seq", "occurred_at", "published_at", "bed_id"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "event_id": {
+      "type": "string",
+      "description": "Globally unique and stable across retries: hospital_id + source system + HL7 message control ID (MSH-10). The idempotency key.",
+      "pattern": "^H[0-9]{3}-[A-Z]+-[A-Za-z0-9]+$"
+    },
+    "event_type": {
+      "enum": ["ADMIT", "TRANSFER", "DISCHARGE", "CANCEL_ADMIT", "CANCEL_DISCHARGE", "BED_DIRTY", "BED_CLEANING", "BED_READY", "BED_BLOCKED", "BED_UNBLOCKED"],
+      "description": "ADMIT=A01, TRANSFER=A02, DISCHARGE=A03, CANCEL_ADMIT=A11, CANCEL_DISCHARGE=A13; BED_* come from environmental services."
+    },
+    "hospital_id": { "type": "string", "pattern": "^H[0-9]{3}$", "description": "Partition and ordering key." },
+    "source_seq": {
+      "type": "integer", "minimum": 0,
+      "description": "Monotonic sequence assigned by the hospital's edge adapter across ADT and EVS feeds. Orders events within a hospital even when they arrive out of order on the bus."
+    },
+    "occurred_at": { "type": "string", "format": "date-time", "description": "When it happened clinically (HL7 EVN-2)." },
+    "published_at": { "type": "string", "format": "date-time", "description": "When the edge adapter published it. Start of the board-latency SLI." },
+    "bed_id": { "type": "string", "pattern": "^H[0-9]{3}-[A-Z0-9]+-[0-9]{2,3}[A-B]?$", "description": "Destination bed (or the bed changing status)." },
+    "from_bed_id": { "type": ["string", "null"], "description": "Prior bed, for TRANSFER." },
+    "encounter_id": { "type": ["string", "null"], "description": "Pseudonymized encounter token. Null for BED_* events." },
+    "patient_token": { "type": ["string", "null"], "description": "Pseudonymized patient token (keyed hash). Never an MRN or name." },
+    "unit_id": { "type": "string" },
+    "attributes": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Placement-relevant needs, minimum necessary.",
+      "properties": {
+        "acuity": { "enum": ["ICU", "STEPDOWN", "MED_SURG"] },
+        "isolation": { "enum": ["NONE", "CONTACT", "DROPLET", "AIRBORNE"] },
+        "telemetry": { "type": "boolean" },
+        "sex_for_room": { "enum": ["F", "M", "X"] },
+        "service_line": { "enum": ["CARDIAC", "MEDICINE", "SURGERY", "ORTHO", "NEURO", "ONC", "PULM"] }
+      }
+    }
+  }
+}

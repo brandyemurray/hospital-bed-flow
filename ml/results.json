@@ -1,0 +1,148 @@
+{
+ "smearing_factor": 1.1296,
+ "rows": {
+  "train": 62568,
+  "holdout": 46907,
+  "recent": 10525
+ },
+ "holdout": {
+  "model": {
+   "mae_days": 2.791,
+   "within_1_day_pct": 24.6,
+   "long_stay_recall_pct": 60.5
+  },
+  "baseline_median_by_service_acuity": {
+   "mae_days": 2.874,
+   "within_1_day_pct": 27.3,
+   "long_stay_recall_pct": 23.3
+  }
+ },
+ "interval_log_residual": {
+  "q10": -0.729,
+  "q90": 0.529
+ },
+ "calibration_holdout": [
+  {
+   "service_line": "CARDIAC",
+   "n": 6512,
+   "actual": 5.17,
+   "predicted": 5.18,
+   "gap_days": 0.0
+  },
+  {
+   "service_line": "MEDICINE",
+   "n": 14107,
+   "actual": 5.37,
+   "predicted": 5.36,
+   "gap_days": -0.01
+  },
+  {
+   "service_line": "NEURO",
+   "n": 3722,
+   "actual": 6.56,
+   "predicted": 6.62,
+   "gap_days": 0.06
+  },
+  {
+   "service_line": "ONC",
+   "n": 3844,
+   "actual": 7.88,
+   "predicted": 7.46,
+   "gap_days": -0.42
+  },
+  {
+   "service_line": "ORTHO",
+   "n": 4222,
+   "actual": 4.3,
+   "predicted": 4.4,
+   "gap_days": 0.1
+  },
+  {
+   "service_line": "PULM",
+   "n": 6019,
+   "actual": 6.81,
+   "predicted": 6.65,
+   "gap_days": -0.16
+  },
+  {
+   "service_line": "SURGERY",
+   "n": 8481,
+   "actual": 6.19,
+   "predicted": 6.03,
+   "gap_days": -0.17
+  }
+ ],
+ "calibration_recent": [
+  {
+   "service_line": "CARDIAC",
+   "n": 1506,
+   "actual": 5.22,
+   "predicted": 5.22,
+   "gap_days": 0.0
+  },
+  {
+   "service_line": "MEDICINE",
+   "n": 3200,
+   "actual": 5.31,
+   "predicted": 5.35,
+   "gap_days": 0.04
+  },
+  {
+   "service_line": "NEURO",
+   "n": 824,
+   "actual": 6.44,
+   "predicted": 6.59,
+   "gap_days": 0.15
+  },
+  {
+   "service_line": "ONC",
+   "n": 820,
+   "actual": 8.06,
+   "predicted": 7.64,
+   "gap_days": -0.42
+  },
+  {
+   "service_line": "ORTHO",
+   "n": 985,
+   "actual": 4.46,
+   "predicted": 4.49,
+   "gap_days": 0.03
+  },
+  {
+   "service_line": "PULM",
+   "n": 1348,
+   "actual": 7.7,
+   "predicted": 6.63,
+   "gap_days": -1.07
+  },
+  {
+   "service_line": "SURGERY",
+   "n": 1842,
+   "actual": 6.22,
+   "predicted": 5.99,
+   "gap_days": -0.23
+  }
+ ],
+ "overall_recent": {
+  "mae_days": 2.852,
+  "within_1_day_pct": 24.1,
+  "long_stay_recall_pct": 59.9,
+  "mean_actual": 5.99,
+  "mean_predicted": 5.8
+ },
+ "input_drift_psi_recent_vs_train": {
+  "service_line": 0.0005,
+  "acuity": 0.0001,
+  "age_band": 0.0004,
+  "admit_source": 0.0005,
+  "isolation": 0.001,
+  "hospital_size": 0.0005,
+  "weekday": 0.0027
+ },
+ "alert": {
+  "segment": "PULM",
+  "gap_days": -1.07,
+  "threshold_days": 0.75,
+  "fired": true
+ }
+}

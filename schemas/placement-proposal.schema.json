@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/brandyemurray/hospital-bed-flow/schemas/placement-proposal.schema.json",
+  "title": "Placement proposal (v1)",
+  "description": "A ranked bed recommendation created by the placement agent. It is only a proposal: status starts PENDING_APPROVAL and only a charge nurse or bed manager can move it to APPROVED.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["proposal_id", "encounter_id", "hospital_id", "status", "created_at", "candidates", "rules_version", "model_version"],
+  "properties": {
+    "proposal_id": { "type": "string" },
+    "encounter_id": { "type": "string" },
+    "hospital_id": { "type": "string" },
+    "status": { "enum": ["PENDING_APPROVAL", "APPROVED", "REJECTED", "EXPIRED"] },
+    "created_at": { "type": "string", "format": "date-time" },
+    "rules_version": { "type": "string", "description": "Version of the deterministic eligibility rules used." },
+    "model_version": { "type": "string", "description": "Length-of-stay model version used (registry ID)." },
+    "candidates": {
+      "type": "array", "minItems": 1, "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rank", "bed_id", "reason", "citations"],
+        "properties": {
+          "rank": { "type": "integer", "minimum": 1, "maximum": 3 },
+          "bed_id": { "type": "string" },
+          "reason": { "type": "string", "maxLength": 400 },
+          "citations": {
+            "type": "array", "minItems": 1,
+            "description": "Every claim must point to data: a rule ID that passed, a bed state version, or a prediction ID.",
+            "items": { "type": "string", "pattern": "^(rule:R[0-9]{2}|bed:H[0-9]{3}-[A-Z0-9]+-[0-9]{2,3}[A-B]?@v[0-9]+|prediction:[A-Za-z0-9-]+)$" }
+          }
+        }
+      }
+    },
+    "decided_by": { "type": ["string", "null"], "description": "Role-scoped user ID of the human who approved or rejected." },
+    "decided_at": { "type": ["string", "null"], "format": "date-time" },
+    "decision_note": { "type": ["string", "null"] }
+  }
+}

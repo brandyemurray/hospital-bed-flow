@@ -1,0 +1,749 @@
+{
+ "config": {
+  "workers": 16,
+  "max_outstanding_per_worker": 500,
+  "write_ms": 4,
+  "events": 128281,
+  "beds": 38775
+ },
+ "ramp": [
+  {
+   "offered_per_s": 500,
+   "published": 5520,
+   "processed_per_s_during": 460,
+   "backlog_when_publishing_stopped": 0,
+   "p50_s": 0.004505899999912799,
+   "p95_s": 0.00881509200007713,
+   "p99_s": 0.009141363000026104,
+   "within_5s_pct": 100.0,
+   "max_inflight_messages": 4
+  },
+  {
+   "offered_per_s": 1000,
+   "published": 11310,
+   "processed_per_s_during": 942,
+   "backlog_when_publishing_stopped": 0,
+   "p50_s": 0.004765893000012511,
+   "p95_s": 0.00957560899996679,
+   "p99_s": 0.014001037000070937,
+   "within_5s_pct": 100.0,
+   "max_inflight_messages": 5
+  },
+  {
+   "offered_per_s": 2000,
+   "published": 22540,
+   "processed_per_s_during": 1877,
+   "backlog_when_publishing_stopped": 0,
+   "p50_s": 0.005754980000119758,
+   "p95_s": 0.015959074999955192,
+   "p99_s": 0.02132295499995962,
+   "within_5s_pct": 100.0,
+   "max_inflight_messages": 7
+  },
+  {
+   "offered_per_s": 3000,
+   "published": 33750,
+   "processed_per_s_during": 2731,
+   "backlog_when_publishing_stopped": 342,
+   "p50_s": 0.014948495999988154,
+   "p95_s": 1.0668502010000793,
+   "p99_s": 1.7051550480000515,
+   "within_5s_pct": 100.0,
+   "max_inflight_messages": 382
+  },
+  {
+   "offered_per_s": 4000,
+   "published": 44960,
+   "processed_per_s_during": 3159,
+   "backlog_when_publishing_stopped": 4842,
+   "p50_s": 0.7437489579999692,
+   "p95_s": 4.371784902999934,
+   "p99_s": 5.438121123999963,
+   "within_5s_pct": 97.99,
+   "max_inflight_messages": 500
+  },
+  {
+   "offered_per_s": 5000,
+   "published": 55600,
+   "processed_per_s_during": 3205,
+   "backlog_when_publishing_stopped": 13954,
+   "p50_s": 2.1854463910001414,
+   "p95_s": 8.162320765000004,
+   "p99_s": 9.632939668000063,
+   "within_5s_pct": 78.51,
+   "max_inflight_messages": 500
+  },
+  {
+   "offered_per_s": 6000,
+   "published": 66720,
+   "processed_per_s_during": 3226,
+   "backlog_when_publishing_stopped": 25094,
+   "p50_s": 3.807584515000144,
+   "p95_s": 11.813131600999895,
+   "p99_s": 13.725686245999896,
+   "within_5s_pct": 60.86,
+   "max_inflight_messages": 500
+  }
+ ],
+ "replay": {
+  "steady_rate_per_s": 1000,
+  "backlog_released": 60000,
+  "burst_at_s": 8.01,
+  "backlog_drained_at_s": 40.11,
+  "total_events": 128281,
+  "run_s": 42.0,
+  "peak_backlog": 53880,
+  "max_inflight_messages": 500,
+  "inflight_bound": 8000,
+  "p50_s": 8.80854556700001,
+  "p99_s": 23.03986153699998,
+  "within_5s_pct": 32.4,
+  "adt_events_measured": 34266,
+  "adt_events_over_5s": 23165,
+  "outcomes": {
+   "applied": 104550,
+   "duplicate": 7297,
+   "stale": 16434,
+   "invalid": 0,
+   "unknown_bed": 0
+  },
+  "beds_wrong_vs_truth": 0,
+  "beds_checked": 38775,
+  "peak_rss_mb": 171,
+  "timeline": [
+   {
+    "t": 0.0,
+    "backlog": 0,
+    "inflight": 10,
+    "p99_s": null,
+    "applied": 0
+   },
+   {
+    "t": 0.5,
+    "backlog": 0,
+    "inflight": 10,
+    "p99_s": 0.013900546999821017,
+    "applied": 327
+   },
+   {
+    "t": 1.0,
+    "backlog": 10,
+    "inflight": 0,
+    "p99_s": 0.013954560000001948,
+    "applied": 596
+   },
+   {
+    "t": 1.5,
+    "backlog": 0,
+    "inflight": 11,
+    "p99_s": 0.01856494899993777,
+    "applied": 828
+   },
+   {
+    "t": 2.0,
+    "backlog": 0,
+    "inflight": 10,
+    "p99_s": 0.014053850999971473,
+    "applied": 1044
+   },
+   {
+    "t": 2.5,
+    "backlog": 0,
+    "inflight": 2,
+    "p99_s": 0.01389307799991002,
+    "applied": 1248
+   },
+   {
+    "t": 3.0,
+    "backlog": 0,
+    "inflight": 10,
+    "p99_s": 0.014155460999973002,
+    "applied": 1434
+   },
+   {
+    "t": 3.51,
+    "backlog": 0,
+    "inflight": 2,
+    "p99_s": 0.014013122000051226,
+    "applied": 1613
+   },
+   {
+    "t": 4.01,
+    "backlog": 0,
+    "inflight": 1,
+    "p99_s": 0.01421387200002755,
+    "applied": 1786
+   },
+   {
+    "t": 4.51,
+    "backlog": 0,
+    "inflight": 10,
+    "p99_s": 0.014338062000206264,
+    "applied": 1980
+   },
+   {
+    "t": 5.01,
+    "backlog": 0,
+    "inflight": 10,
+    "p99_s": 0.014535138999917763,
+    "applied": 2165
+   },
+   {
+    "t": 5.51,
+    "backlog": 0,
+    "inflight": 10,
+    "p99_s": 0.01396168100018258,
+    "applied": 2357
+   },
+   {
+    "t": 6.01,
+    "backlog": 0,
+    "inflight": 2,
+    "p99_s": 0.013737632999891503,
+    "applied": 2524
+   },
+   {
+    "t": 6.51,
+    "backlog": 0,
+    "inflight": 0,
+    "p99_s": 0.013792464000061955,
+    "applied": 2693
+   },
+   {
+    "t": 7.01,
+    "backlog": 0,
+    "inflight": 10,
+    "p99_s": 0.013967192999871259,
+    "applied": 2869
+   },
+   {
+    "t": 7.51,
+    "backlog": 0,
+    "inflight": 10,
+    "p99_s": 0.014166618999979619,
+    "applied": 3070
+   },
+   {
+    "t": 8.06,
+    "backlog": 52010,
+    "inflight": 8000,
+    "p99_s": 0.014044108000007327,
+    "applied": 3255
+   },
+   {
+    "t": 8.56,
+    "backlog": 52470,
+    "inflight": 6371,
+    "p99_s": 0.5448143750002146,
+    "applied": 3873
+   },
+   {
+    "t": 9.06,
+    "backlog": 52940,
+    "inflight": 4775,
+    "p99_s": 1.0429347549998056,
+    "applied": 4483
+   },
+   {
+    "t": 9.56,
+    "backlog": 53410,
+    "inflight": 3171,
+    "p99_s": 1.5406253479998213,
+    "applied": 5074
+   },
+   {
+    "t": 10.06,
+    "backlog": 53880,
+    "inflight": 1555,
+    "p99_s": 2.0401067390000662,
+    "applied": 5683
+   },
+   {
+    "t": 10.56,
+    "backlog": 46350,
+    "inflight": 7883,
+    "p99_s": 2.542764021000039,
+    "applied": 6279
+   },
+   {
+    "t": 11.06,
+    "backlog": 46820,
+    "inflight": 6187,
+    "p99_s": 3.0414964270000837,
+    "applied": 6936
+   },
+   {
+    "t": 11.56,
+    "backlog": 47280,
+    "inflight": 4588,
+    "p99_s": 3.541174166000019,
+    "applied": 7552
+   },
+   {
+    "t": 12.07,
+    "backlog": 47740,
+    "inflight": 3004,
+    "p99_s": 4.038110754999934,
+    "applied": 8129
+   },
+   {
+    "t": 12.57,
+    "backlog": 48210,
+    "inflight": 1417,
+    "p99_s": 4.537786366000091,
+    "applied": 8693
+   },
+   {
+    "t": 13.07,
+    "backlog": 40680,
+    "inflight": 7796,
+    "p99_s": 5.03905391100011,
+    "applied": 9271
+   },
+   {
+    "t": 13.57,
+    "backlog": 41140,
+    "inflight": 6138,
+    "p99_s": 5.5372847860001,
+    "applied": 9888
+   },
+   {
+    "t": 14.07,
+    "backlog": 41610,
+    "inflight": 4544,
+    "p99_s": 6.036629558999948,
+    "applied": 10513
+   },
+   {
+    "t": 14.57,
+    "backlog": 42080,
+    "inflight": 2962,
+    "p99_s": 6.5363227170000755,
+    "applied": 11091
+   },
+   {
+    "t": 15.07,
+    "backlog": 42540,
+    "inflight": 1359,
+    "p99_s": 7.0346754709999,
+    "applied": 11692
+   },
+   {
+    "t": 15.57,
+    "backlog": 35010,
+    "inflight": 7727,
+    "p99_s": 7.535786946999906,
+    "applied": 12284
+   },
+   {
+    "t": 16.07,
+    "backlog": 35480,
+    "inflight": 6122,
+    "p99_s": 8.034609349999982,
+    "applied": 12885
+   },
+   {
+    "t": 16.57,
+    "backlog": 35950,
+    "inflight": 4508,
+    "p99_s": 8.532360999000048,
+    "applied": 13463
+   },
+   {
+    "t": 17.07,
+    "backlog": 36420,
+    "inflight": 2876,
+    "p99_s": 9.036938398999837,
+    "applied": 14053
+   },
+   {
+    "t": 17.57,
+    "backlog": 36890,
+    "inflight": 1173,
+    "p99_s": 9.53348546999996,
+    "applied": 14675
+   },
+   {
+    "t": 18.07,
+    "backlog": 29350,
+    "inflight": 7496,
+    "p99_s": 10.03217517600001,
+    "applied": 15300
+   },
+   {
+    "t": 18.58,
+    "backlog": 29820,
+    "inflight": 5896,
+    "p99_s": 10.528801948999899,
+    "applied": 15885
+   },
+   {
+    "t": 19.08,
+    "backlog": 30290,
+    "inflight": 4266,
+    "p99_s": 11.031755944999986,
+    "applied": 16460
+   },
+   {
+    "t": 19.58,
+    "backlog": 30760,
+    "inflight": 2697,
+    "p99_s": 11.528005508999968,
+    "applied": 17053
+   },
+   {
+    "t": 20.08,
+    "backlog": 31220,
+    "inflight": 1080,
+    "p99_s": 12.033158836999974,
+    "applied": 17689
+   },
+   {
+    "t": 20.58,
+    "backlog": 23700,
+    "inflight": 7464,
+    "p99_s": 12.526614590000008,
+    "applied": 18272
+   },
+   {
+    "t": 21.08,
+    "backlog": 24180,
+    "inflight": 5871,
+    "p99_s": 13.029529064999906,
+    "applied": 18878
+   },
+   {
+    "t": 21.58,
+    "backlog": 24660,
+    "inflight": 4287,
+    "p99_s": 13.526183757999888,
+    "applied": 19476
+   },
+   {
+    "t": 22.08,
+    "backlog": 25120,
+    "inflight": 2680,
+    "p99_s": 14.034027892999802,
+    "applied": 20059
+   },
+   {
+    "t": 22.58,
+    "backlog": 25590,
+    "inflight": 1096,
+    "p99_s": 14.530507064999938,
+    "applied": 20655
+   },
+   {
+    "t": 23.08,
+    "backlog": 18287,
+    "inflight": 7259,
+    "p99_s": 15.028779102000044,
+    "applied": 21250
+   },
+   {
+    "t": 23.58,
+    "backlog": 18747,
+    "inflight": 5645,
+    "p99_s": 15.532789954000009,
+    "applied": 21827
+   },
+   {
+    "t": 24.09,
+    "backlog": 19217,
+    "inflight": 4077,
+    "p99_s": 16.027828597999815,
+    "applied": 22438
+   },
+   {
+    "t": 24.59,
+    "backlog": 19620,
+    "inflight": 2545,
+    "p99_s": 16.523817032999887,
+    "applied": 23046
+   },
+   {
+    "t": 25.09,
+    "backlog": 20057,
+    "inflight": 1063,
+    "p99_s": 17.034887730000037,
+    "applied": 23591
+   },
+   {
+    "t": 25.59,
+    "backlog": 13904,
+    "inflight": 6181,
+    "p99_s": 17.52999168700012,
+    "applied": 24148
+   },
+   {
+    "t": 26.09,
+    "backlog": 14297,
+    "inflight": 4731,
+    "p99_s": 18.02561515399998,
+    "applied": 24736
+   },
+   {
+    "t": 26.59,
+    "backlog": 14694,
+    "inflight": 3427,
+    "p99_s": 18.53319112700001,
+    "applied": 25236
+   },
+   {
+    "t": 27.09,
+    "backlog": 15091,
+    "inflight": 2115,
+    "p99_s": 19.021237014999997,
+    "applied": 25743
+   },
+   {
+    "t": 27.59,
+    "backlog": 15401,
+    "inflight": 906,
+    "p99_s": 19.53438020900012,
+    "applied": 26245
+   },
+   {
+    "t": 28.09,
+    "backlog": 10403,
+    "inflight": 5021,
+    "p99_s": 20.028262885999993,
+    "applied": 26773
+   },
+   {
+    "t": 28.59,
+    "backlog": 10787,
+    "inflight": 3822,
+    "p99_s": 20.51772492200007,
+    "applied": 27256
+   },
+   {
+    "t": 29.09,
+    "backlog": 11057,
+    "inflight": 2751,
+    "p99_s": 21.035456393000004,
+    "applied": 27740
+   },
+   {
+    "t": 29.59,
+    "backlog": 11376,
+    "inflight": 1725,
+    "p99_s": 21.518500121999978,
+    "applied": 28184
+   },
+   {
+    "t": 30.1,
+    "backlog": 11706,
+    "inflight": 723,
+    "p99_s": 22.01754612600007,
+    "applied": 28597
+   },
+   {
+    "t": 30.6,
+    "backlog": 7322,
+    "inflight": 4450,
+    "p99_s": 22.52369820800004,
+    "applied": 29010
+   },
+   {
+    "t": 31.1,
+    "backlog": 7650,
+    "inflight": 3452,
+    "p99_s": 23.019131843999958,
+    "applied": 29404
+   },
+   {
+    "t": 31.6,
+    "backlog": 7980,
+    "inflight": 2444,
+    "p99_s": 23.504179795000027,
+    "applied": 29839
+   },
+   {
+    "t": 32.1,
+    "backlog": 8226,
+    "inflight": 1511,
+    "p99_s": 23.997340441999995,
+    "applied": 30287
+   },
+   {
+    "t": 32.6,
+    "backlog": 8516,
+    "inflight": 592,
+    "p99_s": 24.44329645000016,
+    "applied": 30688
+   },
+   {
+    "t": 33.1,
+    "backlog": 4989,
+    "inflight": 3494,
+    "p99_s": 24.93655172600006,
+    "applied": 31094
+   },
+   {
+    "t": 33.6,
+    "backlog": 4973,
+    "inflight": 2603,
+    "p99_s": 24.72800202899998,
+    "applied": 31432
+   },
+   {
+    "t": 34.1,
+    "backlog": 4964,
+    "inflight": 1781,
+    "p99_s": 23.944554641999957,
+    "applied": 31751
+   },
+   {
+    "t": 34.6,
+    "backlog": 4964,
+    "inflight": 1032,
+    "p99_s": 23.12941123099995,
+    "applied": 32048
+   },
+   {
+    "t": 35.1,
+    "backlog": 4964,
+    "inflight": 290,
+    "p99_s": 22.25835661899987,
+    "applied": 32333
+   },
+   {
+    "t": 35.6,
+    "backlog": 2332,
+    "inflight": 2261,
+    "p99_s": 21.427091791000066,
+    "applied": 32572
+   },
+   {
+    "t": 36.1,
+    "backlog": 2332,
+    "inflight": 1604,
+    "p99_s": 20.535677136999993,
+    "applied": 32815
+   },
+   {
+    "t": 36.6,
+    "backlog": 2332,
+    "inflight": 997,
+    "p99_s": 19.632969241999945,
+    "applied": 33044
+   },
+   {
+    "t": 37.11,
+    "backlog": 2332,
+    "inflight": 447,
+    "p99_s": 18.711498193999887,
+    "applied": 33246
+   },
+   {
+    "t": 37.61,
+    "backlog": 591,
+    "inflight": 1738,
+    "p99_s": 17.838446775000193,
+    "applied": 33413
+   },
+   {
+    "t": 38.11,
+    "backlog": 591,
+    "inflight": 1294,
+    "p99_s": 16.887477224000122,
+    "applied": 33573
+   },
+   {
+    "t": 38.61,
+    "backlog": 591,
+    "inflight": 846,
+    "p99_s": 16.011003919999894,
+    "applied": 33745
+   },
+   {
+    "t": 39.11,
+    "backlog": 591,
+    "inflight": 483,
+    "p99_s": 15.058691976000091,
+    "applied": 33874
+   },
+   {
+    "t": 39.61,
+    "backlog": 591,
+    "inflight": 156,
+    "p99_s": 14.23460431300009,
+    "applied": 33992
+   },
+   {
+    "t": 40.11,
+    "backlog": 0,
+    "inflight": 493,
+    "p99_s": 13.303585638999948,
+    "applied": 34093
+   },
+   {
+    "t": 40.61,
+    "backlog": 0,
+    "inflight": 308,
+    "p99_s": 12.40883704099997,
+    "applied": 34160
+   },
+   {
+    "t": 41.11,
+    "backlog": 0,
+    "inflight": 193,
+    "p99_s": 11.453028050000057,
+    "applied": 34200
+   },
+   {
+    "t": 41.61,
+    "backlog": 0,
+    "inflight": 80,
+    "p99_s": 10.481806144000075,
+    "applied": 34241
+   },
+   {
+    "t": 42.11,
+    "backlog": 0,
+    "inflight": 0,
+    "p99_s": 9.528484366999919,
+    "applied": 34266
+   }
+  ]
+ },
+ "realistic_replay": {
+  "steady_rate_per_s": 5,
+  "backlog_released": 7126,
+  "burst_at_s": 8.01,
+  "backlog_drained_at_s": 10.52,
+  "total_events": 128281,
+  "run_s": 33.0,
+  "peak_backlog": 262,
+  "max_inflight_messages": 500,
+  "inflight_bound": 8000,
+  "p50_s": 0.9715254180000557,
+  "p99_s": 2.7064037469999676,
+  "within_5s_pct": 100.0,
+  "adt_events_measured": 3154,
+  "adt_events_over_5s": 0,
+  "outcomes": {
+   "applied": 104550,
+   "duplicate": 7297,
+   "stale": 16434,
+   "invalid": 0,
+   "unknown_bed": 0
+  },
+  "beds_wrong_vs_truth": 0,
+  "beds_checked": 38775,
+  "peak_rss_mb": 181
+ },
+ "scale_out_32_workers": {
+  "workers": 32,
+  "offered_per_s": 6000,
+  "processed_per_s_during": 5348,
+  "backlog_when_publishing_stopped": 1454,
+  "p99_s": 2.9917232640000293
+ },
+ "volume": {
+  "events_per_day_network": 42760,
+  "adt_per_28_days": 547148,
+  "avg_events_per_s": 0.49
+ }
+}

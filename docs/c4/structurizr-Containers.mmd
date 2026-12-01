@@ -1,0 +1,72 @@
+graph LR
+  linkStyle default fill:#ffffff
+
+  subgraph diagram ["Container View: Bed Flow"]
+    style diagram fill:#ffffff,stroke:#ffffff
+
+    1["<div style='font-weight: bold'>Bed manager / house supervisor</div><div style='font-size: 70%; margin-top: 0px'>[Person]</div><div style='font-size: 80%; margin-top:10px'>Finds beds for admitted<br />patients.</div>"]
+    style 1 fill:#2b6270,stroke:#1e444e,color:#ffffff
+    2["<div style='font-weight: bold'>Charge nurse</div><div style='font-size: 70%; margin-top: 0px'>[Person]</div><div style='font-size: 80%; margin-top:10px'>Approves or rejects<br />placements for their unit.</div>"]
+    style 2 fill:#2b6270,stroke:#1e444e,color:#ffffff
+    3["<div style='font-weight: bold'>EVS lead</div><div style='font-size: 70%; margin-top: 0px'>[Person]</div><div style='font-size: 80%; margin-top:10px'>Tracks bed cleaning.</div>"]
+    style 3 fill:#2b6270,stroke:#1e444e,color:#ffffff
+    4["<div style='font-weight: bold'>Patient flow director</div><div style='font-size: 70%; margin-top: 0px'>[Person]</div><div style='font-size: 80%; margin-top:10px'>Watches flow and boarding<br />across the network.</div>"]
+    style 4 fill:#2b6270,stroke:#1e444e,color:#ffffff
+    5["<div style='font-weight: bold'>EHR + interface engines</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>One per hospital. Emit HL7 v2<br />ADT (A01/A02/A03/A11/A13).</div>"]
+    style 5 fill:#9aa9ac,stroke:#6b7678,color:#ffffff
+    6["<div style='font-weight: bold'>EVS system</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Bed cleaning status.</div>"]
+    style 6 fill:#9aa9ac,stroke:#6b7678,color:#ffffff
+    7["<div style='font-weight: bold'>Approved LLM endpoint</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Vertex AI, covered by a BAA.</div>"]
+    style 7 fill:#9aa9ac,stroke:#6b7678,color:#ffffff
+
+    subgraph 8 ["Bed Flow"]
+      style 8 fill:#ffffff,stroke:#102c33,color:#102c33
+
+      10["<div style='font-weight: bold'>bed-events topic</div><div style='font-size: 70%; margin-top: 0px'>[Container: Pub/Sub]</div><div style='font-size: 80%; margin-top:10px'>Durable event bus. Ordering<br />key = hospital_id.</div>"]
+      style 10 fill:#2b6270,stroke:#1e444e,color:#ffffff
+      11["<div style='font-weight: bold'>dead-letter topic</div><div style='font-size: 70%; margin-top: 0px'>[Container: Pub/Sub]</div><div style='font-size: 80%; margin-top:10px'>Events that fail validation.</div>"]
+      style 11 fill:#2b6270,stroke:#1e444e,color:#ffffff
+      12["<div style='font-weight: bold'>Board processor</div><div style='font-size: 70%; margin-top: 0px'>[Container: Python, Cloud Run]</div><div style='font-size: 80%; margin-top:10px'>Idempotent, order-safe apply<br />with per-bed versions.<br />Bounded queues, flow control.</div>"]
+      style 12 fill:#2b6270,stroke:#1e444e,color:#ffffff
+      13[("<div style='font-weight: bold'>Bed state store</div><div style='font-size: 70%; margin-top: 0px'>[Container: Firestore]</div><div style='font-size: 80%; margin-top:10px'>Current state and version per<br />bed; applied event IDs; bed<br />history.</div>")]
+      style 13 fill:#2b6270,stroke:#1e444e,color:#ffffff
+      14["<div style='font-weight: bold'>Bed board API + UI</div><div style='font-size: 70%; margin-top: 0px'>[Container: FastAPI, Cloud Run]</div><div style='font-size: 80%; margin-top:10px'>Board, freshness, placement<br />queue, approve/reject.</div>"]
+      style 14 fill:#2b6270,stroke:#1e444e,color:#ffffff
+      15["<div style='font-weight: bold'>Placement tools (MCP server)</div><div style='font-size: 70%; margin-top: 0px'>[Container: Python MCP, Cloud Run]</div><div style='font-size: 80%; margin-top:10px'>get_bed_board,<br />get_patient_needs,<br />check_eligibility,<br />predict_length_of_stay,<br />propose_placement.</div>"]
+      style 15 fill:#2b6270,stroke:#1e444e,color:#ffffff
+      16["<div style='font-weight: bold'>Placement agent</div><div style='font-size: 70%; margin-top: 0px'>[Container: Python, Cloud Run]</div><div style='font-size: 80%; margin-top:10px'>Ranks eligible beds and<br />explains with citations;<br />deterministic fallback.</div>"]
+      style 16 fill:#2b6270,stroke:#1e444e,color:#ffffff
+      17[("<div style='font-weight: bold'>Analytics warehouse</div><div style='font-size: 70%; margin-top: 0px'>[Container: BigQuery]</div><div style='font-size: 80%; margin-top:10px'>Event history, flow metrics,<br />LOS training data and<br />predictions.</div>")]
+      style 17 fill:#2b6270,stroke:#1e444e,color:#ffffff
+      18["<div style='font-weight: bold'>Length-of-stay model</div><div style='font-size: 70%; margin-top: 0px'>[Container: BigQuery ML + Vertex AI Model Registry]</div><div style='font-size: 80%; margin-top:10px'>Boosted trees; batch<br />predictions every 15 min;<br />drift and segment<br />calibration.</div>"]
+      style 18 fill:#2b6270,stroke:#1e444e,color:#ffffff
+      19["<div style='font-weight: bold'>Telemetry</div><div style='font-size: 70%; margin-top: 0px'>[Container: OpenTelemetry Collector, Cloud Monitoring/Trace]</div><div style='font-size: 80%; margin-top:10px'>Traces and metrics; SLO and<br />error budget.</div>"]
+      style 19 fill:#2b6270,stroke:#1e444e,color:#ffffff
+      9["<div style='font-weight: bold'>Edge adapter</div><div style='font-size: 70%; margin-top: 0px'>[Container: Python, Cloud Run (one per hospital)]</div><div style='font-size: 80%; margin-top:10px'>Maps HL7/EVS to canonical<br />events, pseudonymizes,<br />assigns event_id and<br />source_seq.</div>"]
+      style 9 fill:#2b6270,stroke:#1e444e,color:#ffffff
+    end
+
+    5-. "<div>Sends ADT</div><div style='font-size: 70%'>[HL7 v2 over MLLP]</div>" .->9
+    6-. "<div>Sends bed status</div><div style='font-size: 70%'>[HTTPS]</div>" .->9
+    9-. "<div>Publishes canonical events</div><div style='font-size: 70%'>[Pub/Sub]</div>" .->10
+    9-. "<div>Rejects invalid messages</div><div style='font-size: 70%'>[Pub/Sub]</div>" .->11
+    10-. "<div>Delivers (at least once)</div><div style='font-size: 70%'>[Pull, flow-controlled]</div>" .->12
+    10-. "<div>Streams all events</div><div style='font-size: 70%'>[BigQuery subscription]</div>" .->17
+    12-. "<div>Conditional writes (version<br />check)</div><div style='font-size: 70%'>[Firestore transactions]</div>" .->13
+    14-. "<div>Reads board, writes decisions</div><div style='font-size: 70%'></div>" .->13
+    1-. "<div>Views board, requests<br />placement</div><div style='font-size: 70%'>[HTTPS]</div>" .->14
+    2-. "<div>Approves or rejects</div><div style='font-size: 70%'>[HTTPS]</div>" .->14
+    3-. "<div>Views cleaning queue</div><div style='font-size: 70%'>[HTTPS]</div>" .->14
+    4-. "<div>Network flow dashboards</div><div style='font-size: 70%'>[Looker]</div>" .->17
+    14-. "<div>Requests a recommendation</div><div style='font-size: 70%'></div>" .->16
+    16-. "<div>Calls tools</div><div style='font-size: 70%'>[MCP]</div>" .->15
+    16-. "<div>Ranks and explains (eligible<br />beds only)</div><div style='font-size: 70%'>[HTTPS]</div>" .->7
+    15-. "<div>Reads board, stores PENDING<br />proposals</div><div style='font-size: 70%'></div>" .->13
+    15-. "<div>Reads predictions</div><div style='font-size: 70%'></div>" .->18
+    18-. "<div>Trains on and writes<br />predictions to</div><div style='font-size: 70%'></div>" .->17
+    14-. "<div>Publishes approved placements</div><div style='font-size: 70%'>[Pub/Sub]</div>" .->10
+    12-. "<div>Spans + metrics</div><div style='font-size: 70%'>[OTLP]</div>" .->19
+    14-. "<div>Spans + metrics</div><div style='font-size: 70%'>[OTLP]</div>" .->19
+    16-. "<div>Spans + metrics</div><div style='font-size: 70%'>[OTLP]</div>" .->19
+
+  end

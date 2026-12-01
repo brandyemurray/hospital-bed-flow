@@ -1,0 +1,45 @@
+digraph G {
+  graph [rankdir=TB, fontname="Inter", fontsize=13, nodesep=0.6, ranksep=0.55, bgcolor="white", pad=0.3, label="Bed Flow: container view (mirrors workspace.dsl; Google Cloud services in brackets)", labelloc=t, fontcolor="#15292E"];
+  node [shape=box, style="rounded,filled", fillcolor="#2B6270", fontcolor="white", fontname="Inter", fontsize=12, color="#2B6270", margin="0.18,0.1"];
+  edge [color="#55686C", fontname="Inter", fontsize=10, fontcolor="#55686C", arrowsize=0.7];
+
+  subgraph cluster_ext { label="Sources"; style="rounded,dashed"; color="#C9DAD6"; fontcolor="#55686C";
+    ehr [label="EHR + interface engines\n180 hospitals, HL7 v2 ADT", fillcolor="#9AA9AC", color="#9AA9AC"];
+    evs [label="EVS system\nbed cleaning status", fillcolor="#9AA9AC", color="#9AA9AC"];
+  }
+  edge_ad [label="Edge adapter\nmap · pseudonymize · event_id · source_seq\n[Cloud Run]"];
+  topic [label="bed-events topic\nordering key = hospital_id\n[Pub/Sub]", shape=cds, fillcolor="#173F49", color="#173F49"];
+  dlq [label="dead-letter topic\n[Pub/Sub]", shape=cds, fillcolor="#173F49", color="#173F49"];
+  proc [label="Board processor\ndedupe · per-bed versions · bounded queues\n[Cloud Run]"];
+  store [label="Bed state store\nstate + version per bed, history\n[Firestore]", shape=cylinder];
+  wh [label="Analytics warehouse\nevents, flow metrics\n[BigQuery]", shape=cylinder];
+  los [label="Length-of-stay model\ntrain · register · predict · drift\n[BigQuery ML + Vertex AI Registry]"];
+  api [label="Bed board API + UI\nboard · freshness · approval queue\n[FastAPI, Cloud Run]"];
+  agent [label="Placement agent\nranks eligible beds, cites data\ndeterministic fallback"];
+  mcp [label="Placement tools (MCP)\n5 tools, no approve tool"];
+  llm [label="Approved LLM endpoint\n[Vertex AI, BAA]", fillcolor="#9AA9AC", color="#9AA9AC"];
+  otel [label="Telemetry\nOpenTelemetry → Cloud Monitoring/Trace\nSLO: 99% < 5 s", fillcolor="#DE5C63", color="#DE5C63"];
+  nurse [label="Charge nurse /\nbed manager", shape=box, style="rounded,filled", fillcolor="#173F49", color="#173F49"];
+
+  ehr -> edge_ad [label="HL7 over MLLP"];
+  evs -> edge_ad;
+  edge_ad -> topic [label="canonical events"];
+  edge_ad -> dlq [label="invalid", style=dashed];
+  topic -> proc [label="at least once,\nflow-controlled"];
+  topic -> wh [label="BigQuery\nsubscription", style=dashed];
+  proc -> store [label="conditional writes"];
+  wh -> los [dir=both, label="train / predictions"];
+  {rank=same; store; wh; dlq}
+  {rank=same; api; los}
+  store -> api;
+  nurse -> api [label="view, approve/reject"];
+  api -> agent [label="request\nrecommendation"];
+  agent -> mcp [label="MCP"];
+  agent -> llm [label="eligible beds only", style=dashed];
+  mcp -> store [label="read board,\nstore PENDING"];
+  mcp -> los [label="read predictions"];
+  api -> topic [xlabel="approved placements", constraint=false, style=dashed];
+  proc -> otel [style=dotted, arrowhead=none];
+  api -> otel [style=dotted, arrowhead=none];
+  agent -> otel [style=dotted, arrowhead=none];
+}
